@@ -16,6 +16,8 @@ jobs:
           python-version: "3.12"
       - name: Compile check
         run: python -m compileall -q . || true
+      - name: Check quick start syntax
+        run: python -m py_compile examples/quickstart.py
       - name: Run tests (if any)
         shell: bash
         run: |
@@ -26,4 +28,6 @@ jobs:
             python "$f" || exit 1
             found=1
           done
-          [ "$found" -eq 0 ] && echo "No test files; compile check only."
+          if [ "$found" -eq 0 ]; then
+            echo "No test files; compile check only."
+          fi

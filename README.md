@@ -10,17 +10,36 @@
 
 **English**: Import `RepoMap` / `ast_index` to parse a repo. This is a technology module in the Axima series. It can be used standalone or composed with other Axima modules.
 
-## 如何使用 / How to use
+## 快速开始 / Quick start
 
-**中文**：Import `RepoMap` / `ast_index` to parse a repo.
+在仓库根目录用 Python 3.12 运行。示例只用标准库，无需安装依赖、配置密钥或运行本地模型。
 
-**English**: Import `RepoMap` / `ast_index` to parse a repo.
+From the repository root, run the example with Python 3.12. It uses only the
+standard library and needs no API keys or local model.
 
-## 单独使用 / Standalone use
+```sh
+python examples/quickstart.py
+```
 
-**中文**：克隆本仓库，按上面「如何使用」安装依赖即可，不依赖其他 Axima 模块。
+```text
+Symbols: ['square', 'area']
+Callers of square: ['area']
+Callees of area: ['square']
+```
 
-**English**: Clone this repo and install dependencies per "How to use" above; no other Axima modules required.
+[示例](examples/quickstart.py) 在临时目录中创建一个 Python 文件。
+`ASTIndex.index_file()` 只解析代码，不执行它。`area` 调用 `square`，
+所以从两个方向查询都能看到这条调用关系。
+
+The [example](examples/quickstart.py) creates a temporary Python file.
+`ASTIndex.index_file()` parses it without executing it. Since `area` calls
+`square`, `get_callers("square")` and `get_callees("area")` show the same
+call in opposite directions.
+
+可以把这些名称作为代码上下文传给其他 Axima 模块。示例本身不连接任何服务。
+
+You can pass these names to other Axima modules as code context. The example
+does not connect to any service.
 
 ## 接入 MCP / MCP integration
 
