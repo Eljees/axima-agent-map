@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "axima-agent-map"
+version = "0.1.0"
+description = "代码理解层 — 让 Agent 看懂代码结构与依赖关系"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [{name = "alanchan-io"}]
+dependencies = []
+
+[tool.setuptools]
+py-modules = ["ast_index", "hybrid_search", "lsp_bridge", "repo_map"]
